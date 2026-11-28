@@ -1,0 +1,55 @@
+
+// 1. Select database
+use CollegeDB;
+
+// 2. Create collection
+db.createCollection("Students");
+
+// 3. Insert student records
+db.Students.insertMany([
+  { rollNo: 101, name: "Rahul Sharma", course: "MCA", semester: 1, marks: 89, city: "Delhi" },
+  { rollNo: 102, name: "Priya Verma", course: "MCA", semester: 1, marks: 92, city: "Patna" },
+  { rollNo: 103, name: "Amit Kumar", course: "MCA", semester: 1, marks: 76, city: "Lucknow" },
+  { rollNo: 104, name: "Sneha Singh", course: "MCA", semester: 1, marks: 88, city: "Delhi" },
+  { rollNo: 105, name: "Rohit Gupta", course: "MCA", semester: 1, marks: 67, city: "Jaipur" },
+  { rollNo: 106, name: "Anjali Mehta", course: "MCA", semester: 1, marks: 95, city: "Mumbai" },
+  { rollNo: 107, name: "Vikas Yadav", course: "MCA", semester: 1, marks: 72, city: "Patna" },
+  { rollNo: 108, name: "Neha Agarwal", course: "MCA", semester: 1, marks: 81, city: "Delhi" },
+  { rollNo: 109, name: "Karan Malhotra", course: "MCA", semester: 1, marks: 90, city: "Chandigarh" },
+  { rollNo: 110, name: "Pooja Mishra", course: "MCA", semester: 1, marks: 78, city: "Patna" }
+]);
+
+// 4. Display all records
+db.Students.find();
+
+// 5. Search by name and roll number
+db.Students.find({ name: "Rahul Sharma" });
+db.Students.find({ rollNo: 105 });
+
+// 6. Update Rahul Sharma's marks
+db.Students.updateOne(
+  { rollNo: 101 },
+  { $set: { marks: 89 } }
+);
+
+// 7. Delete Pooja Mishra
+db.Students.deleteOne({ rollNo: 110 });
+
+// 8. Sorting and filtering
+db.Students.find().sort({ marks: 1 });
+db.Students.find().sort({ marks: -1 });
+db.Students.find({ marks: { $gt: 80 } });
+db.Students.find({ city: "Delhi" });
+
+// 9. Calculate average marks
+db.Students.aggregate([
+  {
+    $group: {
+      _id: null,
+      averageMarks: { $avg: "$marks" }
+    }
+  }
+]);
+
+// Final record count
+db.Students.countDocuments();
